@@ -33,8 +33,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         _emailController.clear();
         _phoneController.clear();
       } catch (e) {
+        // Show detailed error during debugging to help troubleshooting.
+        final message = e.toString();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to register. Please try again.')),
+          SnackBar(content: Text('Failed to register: $message')),
         );
       } finally {
         setState(() {
